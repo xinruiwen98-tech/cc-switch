@@ -1,7 +1,7 @@
 {
   "app": {
-    "title": "CC Switch",
-    "description": "All-in-One Assistant for Claude Code, Codex & Gemini CLI"
+    "title": "Accio Work Bridge",
+    "description": "Manage model providers for the Accio Work desktop client"
   },
   "common": {
     "unsavedLeaveTitle": "Unsaved changes",

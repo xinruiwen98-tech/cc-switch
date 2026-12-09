@@ -1,7 +1,7 @@
 {
-  "name": "cc-switch",
-  "version": "4.0.51",
-  "description": "All-in-One Assistant for Claude Code, Codex & Gemini CLI",
+  "name": "accio-work-bridge",
+  "version": "1.0.0",
+  "description": "Accio Work dedicated desktop app for managing model providers via a local bridge.",
   "type": "module",
   "scripts": {
     "dev": "pnpm tauri dev",

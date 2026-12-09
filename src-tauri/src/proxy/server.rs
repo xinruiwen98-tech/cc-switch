@@ -13,6 +13,7 @@ use super::{
     copilot_auto_session::AutoSessionManager,
     failover_switch::FailoverSwitchManager,
     handlers,
+    handlers_adk,
     log_codes::srv as log_srv,
     provider_router::ProviderRouter,
     providers::{codex_chat_history::CodexChatHistoryStore, gemini_shadow::GeminiShadowStore},
@@ -447,6 +448,16 @@ impl ProxyServer {
             // openai 走 `/v1/...`，供应商和 Gemini CLI 各管各的。
             .route("/agy/v1beta/*path", any(handlers::handle_agy))
             .route("/agy/v1/*path", any(handlers::handle_agy))
+            // Accio Work ADK 网关：GATEWAY_BASE_URL 指向本代理时，Accio 的
+            // generateContent / 目录请求走 ADK 翻译层，经 CC Switch 供应商转发。
+            .route(
+                "/api/adk/llm/generateContent",
+                post(handlers_adk::handle_accio_generate),
+            )
+            .route(
+                "/api/llm/config/v2",
+                post(handlers_adk::handle_accio_catalog),
+            )
             // 提高默认请求体大小限制（避免 413 Payload Too Large）
             .layer(DefaultBodyLimit::max(handlers::MAX_REQUEST_BODY_BYTES))
             // 拒绝网页发来的请求（最外层，读请求体之前）：见 browser_guard

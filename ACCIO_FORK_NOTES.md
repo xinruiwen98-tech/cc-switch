@@ -1,39 +1,41 @@
-# cc-switch fork：Accio Work 特化（feat/accio-work）
+# Accio Work Bridge（基于 cc-switch 的特化发行版）
 
-本分支基于 farion1231/cc-switch（MIT）新增 Accio Work 作为第 20 个受管应用。
 Fork：https://github.com/xinruiwen98-tech/cc-switch
+分支：feat/accio-work
 
-## 已实现
+## 本轮新增（在上一轮"配置层特化"基础上）
 
-- 后端 `AppType::Accio`：`AppSpec` 为 additive / 非 localProxy / 非 routeMode；
-  `display_name` = "Accio Work"；`FromStr` 支持 accio / accio-work / accio_work 别名。
-- 新增 `src-tauri/src/accio_config.rs`：把 CC Switch 的供应商投影到独立桥的
-  `%APPDATA%\accio-magpie-bridge\config.json`（gateway + models），支持目录覆盖
-  （`ACCIO_BRIDGE_CONFIG_DIR` 或设置页 `accioConfigDir`）。
-- 后端全部 AppType 穷举分支已补齐（McpApps/SkillApps/VisibleApps/各命令与 DAO）。
-- 前端 `AppId` 加入 "accio"，`APP_SPECS`、图标、应用配置、i18n（en/zh）、测速表、
-  测试 mock 均已补对应条目。
+- `src-tauri/src/proxy/adk.rs`：Accio ADK 协议层的 Rust 实现（请求解析、ADK→OpenAI
+  消息转换、OpenAI 请求构造、ADK 帧构造、SSE、思维链签名命名空间、模型目录构造），
+  含 6 个单元测试。
+- `src-tauri/src/proxy/handlers_adk.rs`：`/api/adk/llm/generateContent` 与
+  `/api/llm/config/v2` 两个 handler，接入 cc-switch 的 RequestContext →
+  forward_with_retry 故障转移链 → 流式 ADK 帧翻译。
+- `proxy/server.rs` 路由注册；`proxy/mod.rs` 模块注册。
+- 品牌裁剪：Tauri productName/identifier/deep-link scheme，移除上游 updater，
+  package.json 名称/版本，index.html 与 en/zh i18n 标题，Accio 品牌图标。
 
 ## 验证
 
-- `cargo check`：0 错误（EXIT=0）
+- `cargo check`：0 错误（EXIT=0，含 adk.rs 与 handlers_adk.rs）
 - `pnpm typecheck`：0 错误
-- `pnpm build:renderer`：构建成功
+- `pnpm build:renderer`：成功
+- `tauri build --debug`：应用本体编译成功并生成 exe；启动验证通过
+  （进程 `Accio Work Bridge` 正常起来）。安装包（MSI/NSIS）打包失败：
+  WiX 工具下载超时；release 构建另遇到 rustc STATUS_STACK_BUFFER_OVERRUN。
 
-## 尚未实现（重要）
+## 产物
 
-- **ADK 协议层尚未用 Rust 重写**：cc-switch 代理只懂 Gemini 原生
-  `/v1beta/models/*:generateContent`，而 Accio 用私有 ADK 信封
-  `POST /api/adk/llm/generateContent`（snake_case、token 在 body、
-  SSE 帧需 `turnComplete`/`usageMetadata`）。当前特化只完成供应商配置管理；
-  真正的模型转发仍由已交付的独立应用 `magpie-accio-bridge` / `accio-magpie-bridge`
-  承担。要在 cc-switch 内闭环，需把其 ADK 协议层移植为 Rust 并接入 proxy。
-- 未做真机 exe 打包 / 运行验证（已验证编译层）。
+- 可运行 exe：`src-tauri/target/debug/Accio Work Bridge.exe`（约 95 MB）。
+  注：文件名由 Cargo `[[bin]]` 名决定，仍是 cc-switch.exe，已复制为品牌名。
+
+## 已知缺口
+
+- ADK 流式翻译中的工具调用增量合并、思考签名回传、usage 归因尚未做真机 Accio 验证
+  （编译与单元层通过，未用真实 Accio 客户端发消息实测）。
+- 安装包未生成；如需 MSI/NSIS，需先解决 WiX 下载与 release 编译器崩溃。
+- UI 仍有大量 "CC Switch" 字样（供应商预设、说明文案），仅品牌标题/图标/产品名裁剪。
 
 ## 同步上游
 
-    git fetch upstream
-    git merge upstream/main   # 或 rebase
-
-上游新增 AppType 时，cargo check 与 pnpm typecheck 会以穷举错误的形式指出
-所有需要补 Accio 的位置，按本分支的模式加 arm 即可。
+    git fetch upstream && git merge upstream/main

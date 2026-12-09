@@ -1,7 +1,7 @@
 {
   "app": {
-    "title": "CC Switch",
-    "description": "Claude Code / Codex / Gemini CLI 全方位辅助工具"
+    "title": "Accio Work Bridge",
+    "description": "Accio Work 桌面端模型供应商管理"
   },
   "common": {
     "unsavedLeaveTitle": "有未保存的修改",
