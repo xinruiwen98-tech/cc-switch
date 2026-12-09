@@ -1,7 +1,7 @@
 # Accio Work Bridge（基于 cc-switch 的特化发行版）
 
 Fork：https://github.com/xinruiwen98-tech/cc-switch
-分支：feat/accio-work
+分支：feat/accio-work（已推送，远程 HEAD = 844db92）
 
 ## 本轮新增（在上一轮"配置层特化"基础上）
 
@@ -22,7 +22,9 @@ Fork：https://github.com/xinruiwen98-tech/cc-switch
 - `pnpm build:renderer`：成功
 - `tauri build --debug`：应用本体编译成功并生成 exe；启动验证通过
   （进程 `Accio Work Bridge` 正常起来）。安装包（MSI/NSIS）打包失败：
-  WiX 工具下载超时；release 构建另遇到 rustc STATUS_STACK_BUFFER_OVERRUN。
+  rustc 在链接主 crate 时偶发 `STATUS_STACK_BUFFER_OVERRUN`（退出码 0xc0000409）。
+  已试 release 默认 / 并发2、debug 默认 / 并发2 / 单线程禁增量共 5 种配置，
+  仅第一次 debug 构建成功过；VPN 下 WiX 下载已正常，但链接崩溃依旧，与网络无关。
 
 ## 产物
 
@@ -33,7 +35,8 @@ Fork：https://github.com/xinruiwen98-tech/cc-switch
 
 - ADK 流式翻译中的工具调用增量合并、思考签名回传、usage 归因尚未做真机 Accio 验证
   （编译与单元层通过，未用真实 Accio 客户端发消息实测）。
-- 安装包未生成；如需 MSI/NSIS，需先解决 WiX 下载与 release 编译器崩溃。
+- 安装包未生成；如需 MSI/NSIS，需先解决 rustc 链接阶段的偶发栈缓冲区溢出
+  （可先尝试清理 target 后单线程重建，或换本机其它 Rust 1.95 工具链）。
 - UI 仍有大量 "CC Switch" 字样（供应商预设、说明文案），仅品牌标题/图标/产品名裁剪。
 
 ## 同步上游
