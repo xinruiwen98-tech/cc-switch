@@ -1130,6 +1130,7 @@
     "browsePlaceholderCodebuddy": "例如：/home/<你的用户名>/.codebuddy",
     "browsePlaceholderZcode": "例如：/home/<你的用户名>/.zcode",
     "browsePlaceholderQoder": "例如：/home/<你的用户名>/.qoder",
+    "browsePlaceholderAccio": "例如：/home/<你的用户名>/.accio-magpie-bridge",
     "browseDirectory": "浏览目录",
     "resetDefault": "恢复默认目录（需保存后生效）",
     "checkForUpdates": "检查更新",
@@ -5769,6 +5770,10 @@
       "switched": "已切换到「{{name}}」，若 Antigravity 正在运行，重启后生效。",
       "switchFailed": "切换 Antigravity 账号失败"
     }
+  },
+  "accio": {
+    "appName": "Accio Work",
+    "description": "管理 Accio Work 桌面端桥接的供应商配置。"
   },
   "qoder": {
     "accountCount": "已保存 {{count}} 个账号",

@@ -31,6 +31,7 @@ fn row_to_installed_skill(row: &rusqlite::Row<'_>) -> rusqlite::Result<Installed
         readme_url: row.get(7)?,
         apps: SkillApps {
             claude: row.get(8)?,
+            accio: false,
             codex: row.get(9)?,
             gemini: row.get(10)?,
             grokbuild: row.get(11)?,

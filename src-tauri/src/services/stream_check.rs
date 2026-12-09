@@ -210,6 +210,15 @@ impl StreamCheckService {
                 .filter(|s| !s.is_empty())
                 .map(|s| s.trim_end_matches('/').to_string())
                 .ok_or_else(|| AppError::Message("Qoder provider is missing baseUrl".into())),
+            // Accio 的 base URL 存于桥配置的 provider.base_url
+            AppType::Accio => provider
+                .settings_config
+                .get("base_url")
+                .and_then(|v| v.as_str())
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+                .map(|s| s.trim_end_matches('/').to_string())
+                .ok_or_else(|| AppError::Message("Accio provider is missing base_url".into())),
             AppType::ClaudeDesktop => ClaudeAdapter::new()
                 .extract_base_url(provider)
                 .map_err(|e| AppError::Message(format!("Failed to extract base_url: {e}"))),

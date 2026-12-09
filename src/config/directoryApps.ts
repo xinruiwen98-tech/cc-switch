@@ -141,6 +141,13 @@ export const DIRECTORY_APPS = [
     placeholderKey: "settings.browsePlaceholderQoder",
     syncsLive: false,
   },
+  {
+    app: "accio",
+    field: "accioConfigDir",
+    defaultFolder: ".accio-magpie-bridge",
+    placeholderKey: "settings.browsePlaceholderAccio",
+    syncsLive: false,
+  },
 ] as const satisfies readonly {
   app: AppId;
   field: keyof Settings;

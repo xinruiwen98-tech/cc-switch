@@ -226,6 +226,7 @@ pub fn import_from_codex(config: &mut MultiAppConfig) -> Result<usize, AppError>
                         server: spec_v,
                         apps: McpApps {
                             agy: false,
+                        accio: false,
                             claude: false,
                             codex: true,
                             gemini: false,

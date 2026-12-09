@@ -253,6 +253,7 @@ pub fn import_from_opencode(config: &mut MultiAppConfig) -> Result<usize, AppErr
                     server: unified_spec,
                     apps: McpApps {
                         agy: false,
+                        accio: false,
                         claude: false,
                         codex: false,
                         gemini: false,

@@ -316,6 +316,21 @@ export const APP_SPECS = {
     editorView: false,
     officialSubscription: false,
   },
+  // Accio Work 桌面端：供应商存于本地桥的 config.json，走 GATEWAY_BASE_URL。
+  accio: {
+    localProxy: false,
+    routeMode: false,
+    stack: false,
+    additive: true,
+    skills: false,
+    mcp: false,
+    prompts: false,
+    plugins: false,
+    managedAccount: false,
+    piFamily: false,
+    editorView: false,
+    officialSubscription: false,
+  },
 } as const satisfies Record<AppId, AppCaps>;
 
 /** `APP_SPECS` 里 `cap` 为 true 的应用 ID */

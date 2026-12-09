@@ -123,6 +123,7 @@ const APP_SHORT_NAME: Record<AppId, string> = {
   kimi: "Kimi",
   dsh: "DSH",
   qoder: "Qoder CLI",
+  accio: "Accio Work",
   agy: "Antigravity",
   omp: "omp",
   copilot: "Copilot",

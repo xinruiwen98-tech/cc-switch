@@ -140,6 +140,7 @@ pub fn import_from_zcode(config: &mut MultiAppConfig) -> Result<usize, AppError>
                     apps: McpApps {
                         claude: false,
                         codex: false,
+                        accio: false,
                         gemini: false,
                         grokbuild: false,
                         opencode: false,

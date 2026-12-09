@@ -205,6 +205,11 @@ impl Provider {
         }
 
         let (base_url, api_key) = match app_type {
+            AppType::Accio => {
+                let base = settings.get("base_url").and_then(|v| v.as_str()).unwrap_or("").to_string();
+                let key = settings.get("api_key").and_then(|v| v.as_str()).unwrap_or("").to_string();
+                (base, key)
+            }
             AppType::Qoder => {
                 let key = str_at(settings.get("apiKey"));
                 let key = crate::qoder_config::resolve_credential(&key);

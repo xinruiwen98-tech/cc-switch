@@ -8296,7 +8296,7 @@ impl ProviderService {
             | AppType::Copilot
             | AppType::WorkBuddy
             | AppType::Codebuddy => Ok(String::new()),
-            AppType::ZCode | AppType::Qoder => Ok(String::new()),
+            AppType::ZCode | AppType::Qoder | AppType::Accio => Ok(String::new()),
         }
     }
 
@@ -8323,7 +8323,7 @@ impl ProviderService {
             | AppType::Copilot
             | AppType::WorkBuddy
             | AppType::Codebuddy => Ok(String::new()),
-            AppType::ZCode | AppType::Qoder => Ok(String::new()),
+            AppType::ZCode | AppType::Qoder | AppType::Accio => Ok(String::new()),
         }
     }
 
@@ -9133,6 +9133,9 @@ impl ProviderService {
                         "ZCode configuration must be a JSON object".into(),
                     ));
                 }
+            }
+            AppType::Accio => {
+                crate::accio_config::write_config(&provider.settings_config)?;
             }
             // 官方账号卡只绑定账号，不写进 settings.json
             AppType::Qoder if qoder::is_official(provider) => {}

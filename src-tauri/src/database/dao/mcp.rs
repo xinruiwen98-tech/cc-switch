@@ -37,6 +37,7 @@ fn row_to_mcp_server(row: &Row<'_>) -> rusqlite::Result<(String, McpServer)> {
             server,
             apps: McpApps {
                 claude: enabled_claude,
+                accio: false,
                 codex: enabled_codex,
                 gemini: enabled_gemini,
                 grokbuild: enabled_grokbuild,
@@ -82,6 +83,7 @@ fn mcp_flag_column(app: &AppType) -> Option<&'static str> {
         AppType::Codebuddy => Some("enabled_codebuddy"),
         AppType::ZCode => Some("enabled_zcode"),
         AppType::Qoder => Some("enabled_qoder"),
+        AppType::Accio => Some("enabled_accio"),
         AppType::ClaudeDesktop | AppType::OpenClaw => None,
     }
 }

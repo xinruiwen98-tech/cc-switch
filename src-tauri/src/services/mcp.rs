@@ -35,6 +35,7 @@ fn commits_with_db(app: &AppType) -> bool {
             | AppType::WorkBuddy
             | AppType::ZCode
             | AppType::Qoder
+            | AppType::Accio
     )
 }
 
@@ -375,6 +376,8 @@ impl McpService {
                     mcp::mcode::sync_and_commit(server_id, spec, commit)?;
                 } else if app == AppType::ZCode {
                     mcp::zcode::sync_and_commit(server_id, spec, commit)?;
+                } else if app == AppType::Accio {
+                    return Err(AppError::Message("Accio does not support MCP".into()));
                 } else if app == AppType::Qoder {
                     mcp::qoder::sync_and_commit(server_id, spec, commit)?;
                 } else if app == AppType::Omp {
@@ -466,6 +469,7 @@ impl McpService {
             AppType::Codebuddy => mcp::codebuddy::sync(&server.id, Some(&server.server))?,
             AppType::ZCode => mcp::sync_single_server_to_zcode(&server.id, &server.server)?,
             AppType::Qoder => mcp::qoder::sync(&server.id, Some(&server.server))?,
+            AppType::Accio => return Err(AppError::Message("Accio does not support MCP".into())),
         }
         Ok(())
     }
@@ -517,6 +521,7 @@ impl McpService {
             AppType::Codebuddy => mcp::codebuddy::sync(id, None)?,
             AppType::ZCode => mcp::remove_server_from_zcode(id)?,
             AppType::Qoder => mcp::qoder::sync(id, None)?,
+            AppType::Accio => return Err(AppError::Message("Accio does not support MCP".into())),
         }
         Ok(())
     }
@@ -674,6 +679,7 @@ impl McpService {
             AppType::Copilot => return mcp::copilot::import(state),
             AppType::Codebuddy => return mcp::codebuddy::import(state),
             AppType::Qoder => return mcp::qoder::import(state),
+            AppType::Accio => return Ok(0),
             AppType::ClaudeDesktop | AppType::OpenClaw => return Ok(0),
         };
 
@@ -740,6 +746,7 @@ impl McpService {
             AppType::Copilot,
             AppType::ZCode,
             AppType::Qoder,
+            AppType::Accio,
         ] {
             match Self::import_from_app(state, &app) {
                 Ok(count) => total += count,

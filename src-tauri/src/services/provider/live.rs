@@ -43,6 +43,7 @@ pub(crate) fn provider_exists_in_live_config(
         AppType::Copilot => crate::copilot_config::provider_key_exists(provider_id),
         AppType::Qoder => crate::qoder_models::providers(crate::qoder_config::current_edition())
             .map(|providers| providers.contains_key(provider_id)),
+        AppType::Accio => crate::accio_config::provider_key_exists(provider_id),
         AppType::WorkBuddy => crate::workbuddy_config::get_providers()
             .map(|providers| providers.contains_key(provider_id)),
         AppType::ZCode => crate::zcode_config::get_providers()
@@ -84,6 +85,7 @@ pub(crate) fn remove_provider_from_live(
         | AppType::Agy
         | AppType::Omp
         | AppType::Qoder
+        | AppType::Accio
         | AppType::Copilot => Err(AppError::Message(format!(
             "App {} does not support remove from live config",
             app_type.as_str()
@@ -365,6 +367,7 @@ fn settings_contain_common_config(app_type: &AppType, settings: &Value, snippet:
         | AppType::Codebuddy
         | AppType::ZCode
         | AppType::Qoder
+        | AppType::Accio
         | AppType::ClaudeDesktop => false,
     }
 }
@@ -450,7 +453,8 @@ pub(crate) fn remove_common_config_from_settings(
         | AppType::WorkBuddy
         | AppType::Codebuddy
         | AppType::ZCode
-        | AppType::Qoder => Ok(settings.clone()),
+        | AppType::Qoder
+        | AppType::Accio => Ok(settings.clone()),
     }
 }
 
@@ -616,6 +620,11 @@ pub(crate) fn codex_managed_oauth_live_auth(
 pub(crate) fn write_live_snapshot(app_type: &AppType, provider: &Provider) -> Result<(), AppError> {
     match app_type {
         // Qoder 的条目和库由 `services::provider::qoder` 在同一个操作里提交
+        AppType::Accio => {
+            return Err(AppError::InvalidInput(
+                "Accio providers are written by the Accio bridge config".into(),
+            ));
+        }
         AppType::Qoder => {
             return Err(AppError::InvalidInput(
                 "Qoder providers are written by the Qoder provider service".into(),
@@ -1051,6 +1060,7 @@ pub fn sync_current_to_live(state: &AppState) -> Result<(), AppError> {
                 | AppType::Codebuddy
                 | AppType::Copilot
                 | AppType::Qoder
+                | AppType::Accio
         ) {
             continue;
         }
@@ -1211,6 +1221,7 @@ pub fn read_live_settings(app_type: AppType) -> Result<Value, AppError> {
         AppType::Qoder => Ok(json!(crate::qoder_models::providers(
             crate::qoder_config::current_edition()
         )?)),
+        AppType::Accio => Ok(json!(crate::accio_config::get_providers()?)),
         AppType::Kimi => Ok(json!(crate::kimi_config::get_providers()?)),
         AppType::Dsh => Ok(json!(crate::dsh_config::get_providers()?)),
         AppType::WorkBuddy => Ok(json!(crate::workbuddy_config::get_providers()?)),
@@ -1369,7 +1380,8 @@ pub fn import_default_config(state: &AppState, app_type: AppType) -> Result<bool
         | AppType::WorkBuddy
         | AppType::Codebuddy
         | AppType::ZCode
-        | AppType::Qoder => {
+        | AppType::Qoder
+        | AppType::Accio => {
             unreachable!("additive mode apps and Qoder are handled by early return")
         }
     };

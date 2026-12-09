@@ -57,6 +57,7 @@ pub fn import_from_claude(config: &mut MultiAppConfig) -> Result<usize, AppError
                     server: spec.clone(),
                     apps: McpApps {
                         agy: false,
+                        accio: false,
                         claude: true,
                         codex: false,
                         gemini: false,

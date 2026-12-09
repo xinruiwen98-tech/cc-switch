@@ -1882,6 +1882,8 @@ fn added_provider_ids(
         // 两个版本共用卡片，按当前版本的 settings.json 现算
         AppType::Qoder => crate::qoder_models::providers(crate::qoder_config::current_edition())
             .map(|providers| providers.keys().cloned().collect()),
+        AppType::Accio => crate::accio_config::get_providers()
+            .map(|providers| providers.keys().cloned().collect()),
         // 原生配置应用：标记跟着写入一起提交，不用读客户端文件。
         _ => Ok(rows
             .values()

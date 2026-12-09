@@ -117,6 +117,7 @@ pub fn import_provider_from_deeplink(
             | AppType::Omp
             | AppType::ZCode
             | AppType::Qoder
+            | AppType::Accio
     ) {
         // Display names may be Unicode, but these apps' native keys must pass their slug rules
         // (DeepSeek Harness only takes lowercase hyphenated ids, MCode ASCII letters and digits,
@@ -450,6 +451,7 @@ pub(crate) fn build_provider_from_request(
         AppType::Hermes => build_hermes_settings(request, api_format),
         AppType::Pi => build_pi_settings(request, api_format)?,
         AppType::Qoder => build_qoder_settings(request, api_format)?,
+        AppType::Accio => build_additive_app_settings(request, api_format),
         AppType::Mcode | AppType::Dsh => {
             build_custom_provider_settings(app_type, request, api_format)?
         }

@@ -142,6 +142,10 @@ pub async fn get_config_status(
                 .to_string_lossy()
                 .into_owned(),
         }),
+        AppType::Accio => Ok(ConfigStatus {
+            exists: crate::accio_config::config_path().exists(),
+            path: crate::accio_config::data_dir().to_string_lossy().into_owned(),
+        }),
         AppType::Qoder => {
             let directory = crate::qoder_config::data_dir(crate::qoder_config::current_edition());
             Ok(ConfigStatus {
@@ -232,6 +236,7 @@ fn app_config_dir(app: &str) -> Result<std::path::PathBuf, String> {
         AppType::Codebuddy => crate::codebuddy_config::data_dir(),
         AppType::ZCode => crate::zcode_config::get_zcode_dir(),
         AppType::Qoder => crate::qoder_config::data_dir(crate::qoder_config::current_edition()),
+        AppType::Accio => crate::accio_config::data_dir(),
     };
 
     Ok(dir)

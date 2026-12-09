@@ -1130,6 +1130,7 @@
     "browsePlaceholderCodebuddy": "e.g., /home/<your-username>/.codebuddy",
     "browsePlaceholderZcode": "e.g., /home/<your-username>/.zcode",
     "browsePlaceholderQoder": "e.g., /home/<your-username>/.qoder",
+    "browsePlaceholderAccio": "e.g., /home/<your-username>/.accio-magpie-bridge",
     "browseDirectory": "Browse Directory",
     "resetDefault": "Reset to default directory (takes effect after saving)",
     "checkForUpdates": "Check for Updates",
@@ -5769,6 +5770,10 @@
       "switched": "Switched to \"{{name}}\". If Antigravity is running, restart it for the change to take effect.",
       "switchFailed": "Couldn't switch the Antigravity account"
     }
+  },
+  "accio": {
+    "appName": "Accio Work",
+    "description": "Manage providers for the Accio Work desktop bridge."
   },
   "qoder": {
     "accountCount": "Saved accounts: {{count}}",

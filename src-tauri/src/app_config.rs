@@ -32,6 +32,8 @@ macro_rules! app_flags {
             #[serde(default)]
             pub qoder: bool,
             #[serde(default)]
+            pub accio: bool,
+            #[serde(default)]
             pub claude: bool,
             #[serde(default)]
             pub codex: bool,
@@ -51,7 +53,7 @@ macro_rules! app_flags {
 
         impl $name {
             /// [`Self::enabled_apps`] 的顺序：同步、移除都按它走，不要随意调整
-            const ORDER: [AppType; 17] = [
+            const ORDER: [AppType; 18] = [
                 AppType::Claude,
                 AppType::Codex,
                 AppType::Gemini,
@@ -69,6 +71,7 @@ macro_rules! app_flags {
                 AppType::Omp,
                 AppType::ZCode,
                 AppType::Qoder,
+                AppType::Accio,
             ];
 
             fn slot(&mut self, app: &AppType) -> Option<&mut bool> {
@@ -90,6 +93,7 @@ macro_rules! app_flags {
                     AppType::Codebuddy => Some(&mut self.codebuddy),
                     AppType::ZCode => Some(&mut self.zcode),
                     AppType::Qoder => Some(&mut self.qoder),
+                    AppType::Accio => Some(&mut self.accio),
                     AppType::OpenClaw | AppType::ClaudeDesktop => None,
                 }
             }
@@ -341,6 +345,7 @@ pub enum AppType {
     Codebuddy,
     ZCode,
     Qoder,
+    Accio,
 }
 
 /// 一个应用支持哪些功能。每个应用都在 [`AppType::spec`] 里写全每一项，新增应用时漏写
@@ -504,6 +509,13 @@ impl AppType {
                 route_mode: false,
                 stack: false,
             },
+            AppType::Accio => AppSpec {
+                id: "accio",
+                additive: true,
+                local_proxy: false,
+                route_mode: false,
+                stack: false,
+            },
         }
     }
 
@@ -534,11 +546,12 @@ impl AppType {
             AppType::Codebuddy => "CodeBuddy",
             AppType::ZCode => "ZCode",
             AppType::Qoder => "Qoder CLI",
+            AppType::Accio => "Accio Work",
         }
     }
 
     /// 所有应用，按默认顺序
-    pub const ALL: [AppType; 19] = [
+    pub const ALL: [AppType; 20] = [
         AppType::Claude,
         AppType::ClaudeDesktop,
         AppType::Codex,
@@ -558,6 +571,7 @@ impl AppType {
         AppType::Codebuddy,
         AppType::ZCode,
         AppType::Qoder,
+        AppType::Accio,
     ];
 
     pub fn all() -> impl Iterator<Item = AppType> {
@@ -624,10 +638,11 @@ impl FromStr for AppType {
             "codebuddy" | "codebuddy-code" | "codebuddy_code" => Ok(AppType::Codebuddy),
             "zcode" | "z-code" | "z_code" => Ok(AppType::ZCode),
             "qoder" | "qoder-cli" | "qodercli" => Ok(AppType::Qoder),
+            "accio" | "accio-work" | "accio_work" | "acciowork" => Ok(AppType::Accio),
             other => Err(AppError::localized(
                 "unsupported_app",
-                format!("不支持的应用标识: '{other}'。可选值: claude, claude-desktop, codex, gemini, grokbuild, opencode, openclaw, hermes, pi, mcode, kimi, dsh, agy, omp, copilot, workbuddy, codebuddy, zcode, qoder。"),
-                format!("Unsupported app id: '{other}'. Allowed: claude, claude-desktop, codex, gemini, grokbuild, opencode, openclaw, hermes, pi, mcode, kimi, dsh, agy, omp, copilot, workbuddy, codebuddy, zcode, qoder."),
+                format!("不支持的应用标识: '{other}'。可选值: claude, claude-desktop, codex, gemini, grokbuild, opencode, openclaw, hermes, pi, mcode, kimi, dsh, agy, omp, copilot, workbuddy, codebuddy, zcode, qoder, accio。"),
+                format!("Unsupported app id: '{other}'. Allowed: claude, claude-desktop, codex, gemini, grokbuild, opencode, openclaw, hermes, pi, mcode, kimi, dsh, agy, omp, copilot, workbuddy, codebuddy, zcode, qoder, accio."),
             )),
         }
     }
@@ -697,6 +712,7 @@ impl Default for MultiAppConfig {
         apps.insert("hermes".to_string(), ProviderManager::default());
         apps.insert("agy".to_string(), ProviderManager::default());
         apps.insert("copilot".to_string(), ProviderManager::default());
+        apps.insert("accio".to_string(), ProviderManager::default());
 
         Self {
             version: 2,
@@ -984,6 +1000,7 @@ impl MultiAppConfig {
             | AppType::Dsh
             | AppType::ZCode
             | AppType::Qoder
+            | AppType::Accio
             | AppType::Agy
             | AppType::Omp
             | AppType::Copilot
@@ -1038,6 +1055,7 @@ impl MultiAppConfig {
                 | AppType::Dsh
                 | AppType::ZCode
                 | AppType::Qoder
+                | AppType::Accio
                 | AppType::Agy
                 | AppType::Omp
                 | AppType::Copilot

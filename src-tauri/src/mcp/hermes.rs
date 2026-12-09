@@ -333,6 +333,7 @@ pub fn import_from_hermes(config: &mut MultiAppConfig) -> Result<usize, AppError
                     server: unified_spec,
                     apps: McpApps {
                         agy: false,
+                        accio: false,
                         claude: false,
                         codex: false,
                         gemini: false,

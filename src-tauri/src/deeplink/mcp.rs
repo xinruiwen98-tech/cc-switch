@@ -320,6 +320,7 @@ pub fn import_mcp_from_deeplink(
 pub(crate) fn parse_mcp_apps(apps_str: &str) -> Result<McpApps, AppError> {
     let mut apps = McpApps {
         agy: false,
+        accio: false,
         claude: false,
         codex: false,
         gemini: false,

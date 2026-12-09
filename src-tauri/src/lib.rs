@@ -33,6 +33,7 @@ mod host_open;
 mod init_status;
 mod jsonc_document;
 mod kimi_config;
+mod accio_config;
 mod kimi_session;
 mod lightweight;
 #[cfg(target_os = "linux")]
