@@ -20,23 +20,21 @@ Fork：https://github.com/xinruiwen98-tech/cc-switch
 - `cargo check`：0 错误（EXIT=0，含 adk.rs 与 handlers_adk.rs）
 - `pnpm typecheck`：0 错误
 - `pnpm build:renderer`：成功
-- `tauri build --debug`：应用本体编译成功并生成 exe；启动验证通过
-  （进程 `Accio Work Bridge` 正常起来）。安装包（MSI/NSIS）打包失败：
-  rustc 在链接主 crate 时偶发 `STATUS_STACK_BUFFER_OVERRUN`（退出码 0xc0000409）。
-  已试 release 默认 / 并发2、debug 默认 / 并发2 / 单线程禁增量共 5 种配置，
-  仅第一次 debug 构建成功过；VPN 下 WiX 下载已正常，但链接崩溃依旧，与网络无关。
+- `tauri build --debug`：全新编译（先清理 target）后打包**成功**，生成 MSI 与 NSIS
+  两种安装包；此前链接阶段的偶发 `STATUS_STACK_BUFFER_OVERRUN` 通过清理 target 解决。
 
-## 产物
+## 产物（均在 src-tauri/target/debug/）
 
-- 可运行 exe：`src-tauri/target/debug/Accio Work Bridge.exe`（约 95 MB）。
-  注：文件名由 Cargo `[[bin]]` 名决定，仍是 cc-switch.exe，已复制为品牌名。
+- `bundle/msi/Accio Work Bridge_4.0.51_x64_en-US.msi`（30.7 MB）
+- `bundle/nsis/Accio Work Bridge_4.0.51_x64-setup.exe`（20.5 MB）
+- 可运行 exe：`Accio Work Bridge.exe`（约 95 MB，另备份于 _plugin_review/accio-work-bridge-prev.exe）。
+  注：Cargo `[[bin]]` 名仍是 cc-switch，品牌名 exe 由复制而来。
 
 ## 已知缺口
 
 - ADK 流式翻译中的工具调用增量合并、思考签名回传、usage 归因尚未做真机 Accio 验证
   （编译与单元层通过，未用真实 Accio 客户端发消息实测）。
-- 安装包未生成；如需 MSI/NSIS，需先解决 rustc 链接阶段的偶发栈缓冲区溢出
-  （可先尝试清理 target 后单线程重建，或换本机其它 Rust 1.95 工具链）。
+- 版本号仍是上游的 4.0.51（由上游 Cargo.toml 带入），与产品名 "Accio Work Bridge" 不一致。
 - UI 仍有大量 "CC Switch" 字样（供应商预设、说明文案），仅品牌标题/图标/产品名裁剪。
 
 ## 同步上游
